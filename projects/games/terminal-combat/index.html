@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Terminal Combat</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" href="favicon.ico" type="image/x-icon" />
+  <link rel="manifest" href="manifest.json" />
+</head>
+<body>
+
+  <div id="game-container">
+
+    <!-- ── LEFT: main terminal area ── -->
+    <div id="main-panel">
+
+      <!-- Scrolling combat log -->
+      <div id="terminal-output">
+        <div class="output-line dim">╔══════════════════════════════════════════╗</div>
+        <div class="output-line dim">║         TERMINAL COMBAT  v0.2.0          ║</div>
+        <div class="output-line dim">╚══════════════════════════════════════════╝</div>
+        <div class="output-line"></div>
+        <div class="output-line dim">The dungeon has no bottom.</div>
+        <div class="output-line dim">Those who enter do not return.</div>
+        <div class="output-line dim">You enter anyway.</div>
+        <div class="output-line"></div>
+        <div class="output-line dim">────────────────────────────────────────────</div>
+        <div class="output-line"></div>
+        <div class="output-line dim">A tactical roguelike. No classes. No safety net.</div>
+        <div class="output-line dim">Your build is defined by what you find and what you equip.</div>
+        <div class="output-line dim">Each floor demands more. Plan accordingly.</div>
+        <div class="output-line"></div>
+        <div class="output-line dim">────────────────────────────────────────────</div>
+        <div class="output-line"></div>
+        <div class="output-line prompt">&#62; Press <span class="key-hint">[ENTER]</span> or click <span class="key-hint">Start Game</span> to begin.</div>
+        <div class="output-line dim">&#62; Press <span class="key-hint">[?]</span> at any time to view the action reference.</div>
+      </div>
+
+      <!-- Enemy status block (hidden until combat starts) -->
+      <div id="enemy-block" class="hidden">
+        <div id="enemy-name" class="enemy-title"></div>
+        <div id="enemy-details" class="dim"></div>
+        <div id="enemy-status"></div>
+      </div>
+
+      <!-- Action bar -->
+      <div id="action-bar">
+        <div id="action-label" class="dim small">ACTIONS</div>
+        <div id="action-buttons">
+          <!-- Populated by JS based on context -->
+          <button class="action-btn" data-key="Enter">
+            <span class="key-tag">ENTER</span> Start Game
+          </button>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ── RIGHT: stat panel ── -->
+    <aside id="stat-panel">
+
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:2px;">
+      <div class="stat-section-title" style="margin-bottom:0;">CHARACTER</div>
+      <button onclick="toggleHelp()" style="
+        background:transparent;border:1px solid var(--border);border-radius:3px;
+        color:var(--text-dim);font-family:var(--font-mono);font-size:11px;
+        padding:1px 6px;cursor:pointer;line-height:1.4;
+      " title="Help">?</button>
+      <button id="theme-toggle" onclick="toggleTheme()" style="
+        background:transparent;border:1px solid var(--border);border-radius:3px;
+        color:var(--text-dim);font-family:var(--font-mono);font-size:11px;
+        padding:1px 6px;cursor:pointer;line-height:1.4;margin-left:4px;
+      " title="Toggle light/dark theme">☀</button>
+    </div>
+      <div class="stat-divider"></div>
+
+      <div class="stat-row">
+        <span class="stat-label">Level</span>
+        <span class="stat-val" id="stat-level">1</span>
+      </div>
+      <div class="stat-row">
+        <span class="stat-label">Health</span>
+        <span class="stat-val green" id="stat-hp">50</span>
+      </div>
+      <div class="stat-row">
+        <span class="stat-label">Stamina</span>
+        <span class="stat-val amber" id="stat-stamina">20</span>
+      </div>
+      <div class="stat-row">
+        <span class="stat-label">Mana</span>
+        <span class="stat-val cyan" id="stat-mana">10</span>
+      </div>
+
+      <div class="stat-divider"></div>
+
+      <div class="stat-row">
+        <span class="stat-label">Strength</span>
+        <span class="stat-val" id="stat-str">5</span>
+      </div>
+      <div class="stat-row">
+        <span class="stat-label">Dexterity</span>
+        <span class="stat-val" id="stat-dex">5</span>
+      </div>
+      <div class="stat-row">
+        <span class="stat-label">Intelligence</span>
+        <span class="stat-val" id="stat-int">5</span>
+      </div>
+
+      <div class="stat-divider"></div>
+
+      <div class="stat-section-title">EQUIPMENT</div>
+      <div class="stat-divider"></div>
+
+      <div class="stat-row equip-row">
+        <span class="stat-label">Weapon</span>
+        <span class="stat-val dim" id="equip-weapon">None</span>
+      </div>
+      <div class="stat-row equip-row">
+        <span class="stat-label">Armour</span>
+        <span class="stat-val dim" id="equip-armour">None</span>
+      </div>
+      <div class="stat-row equip-row">
+        <span class="stat-label">Accessory</span>
+        <span class="stat-val dim" id="equip-accessory">None</span>
+      </div>
+
+      <div id="potion-section" class="hidden">
+        <div class="stat-divider"></div>
+        <div class="stat-section-title">POTIONS</div>
+        <div class="stat-divider"></div>
+        <div id="potion-list"></div>
+      </div>
+
+      <div class="stat-divider"></div>
+
+      <div class="stat-section-title">STATUS</div>
+      <div class="stat-divider"></div>
+
+      <div id="status-effects">
+        <span class="green small">Healthy</span>
+      </div>
+
+      <div class="stat-divider" style="margin-top: auto;"></div>
+
+      <div class="stat-row">
+        <span class="stat-label">Floor</span>
+        <span class="stat-val" id="stat-floor">—</span>
+      </div>
+      <div class="stat-row">
+        <span class="stat-label">Kills</span>
+        <span class="stat-val" id="stat-kills">0</span>
+      </div>
+      <div class="stat-row">
+        <span class="stat-label">Gold</span>
+        <span class="stat-val amber" id="stat-gold">0</span>
+      </div>
+
+    </aside>
+
+  </div>
+
+  <!-- Discreet debug trigger button -->
+  <button onclick="openDebugPrompt()" style="
+    position:fixed;bottom:8px;left:8px;
+    background:transparent;border:none;
+    color:var(--text-dimmer);font-family:var(--font-mono);font-size:9px;
+    padding:4px;cursor:pointer;opacity:0.3;z-index:100;
+    user-select:none;
+  " title="">⚙</button>
+
+  <!-- Player name input overlay -->
+  <div id="name-prompt-overlay" class="hidden">
+    <div id="debug-prompt-box" style="min-width:260px;">
+      <div class="debug-prompt-label dim">Who are you, traveller?</div>
+      <input
+        id="name-prompt-input"
+        type="text"
+        maxlength="24"
+        autocomplete="off"
+        spellcheck="false"
+        placeholder="Enter your name..."
+        class="debug-prompt-input-style"
+        onkeydown="event.stopPropagation();if(event.key==='Enter'){submitPlayerName();}"
+        style="background:var(--bg-base);border:1px solid var(--border);border-radius:var(--radius);
+               color:var(--text-primary);font-family:var(--font-mono);font-size:14px;
+               padding:6px 10px;outline:none;caret-color:var(--cyan);"
+      />
+      <button onclick="submitPlayerName()" style="
+        margin-top:6px;background:transparent;border:1px solid var(--border);
+        border-radius:var(--radius);color:var(--text-dim);font-family:var(--font-mono);
+        font-size:11px;padding:4px 10px;cursor:pointer;align-self:flex-end;
+        letter-spacing:0.08em;
+      ">DESCEND</button>
+    </div>
+  </div>
+
+  <!-- Debug code prompt overlay -->
+  <div id="debug-prompt-overlay" class="hidden">
+    <div id="debug-prompt-box">
+      <div class="debug-prompt-label dim">Enter code:</div>
+      <input
+        id="debug-prompt-input"
+        type="password"
+        autocomplete="off"
+        spellcheck="false"
+        onkeydown="event.stopPropagation();if(event.key==='Enter'){submitDebugCode();}if(event.key==='Escape'){closeDebugPrompt();}"
+      />
+    </div>
+  </div>
+
+  <!-- Help panel (toggle with ?) -->
+  <div id="help-panel" class="hidden">
+    <div class="help-header">
+      &#63; HELP
+      <span class="dim">— press ? to close</span>
+    </div>
+    <div id="help-scroll">
+
+      <!-- Section 1: Current Equipment -->
+      <div class="help-collapsible-header" onclick="toggleHelpSection('help-equip-body')">
+        EQUIPPED ITEMS <span class="debug-chevron" id="hchevron-help-equip-body">▾</span>
+      </div>
+      <div id="help-equip-body" class="debug-collapsible-body">
+        <div style="padding: 0 12px 8px;" id="help-equip-content"></div>
+      </div>
+
+      <!-- Section 2: Action Reference -->
+      <div class="debug-divider"></div>
+      <div class="help-collapsible-header" onclick="toggleHelpSection('help-actions-body')">
+        ACTION REFERENCE <span class="debug-chevron" id="hchevron-help-actions-body">▾</span>
+      </div>
+      <div id="help-actions-body" class="debug-collapsible-body">
+        <div id="help-actions-content" style="padding: 0 12px 12px;"></div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Debug panel (toggle with backtick `) -->
+  <div id="debug-panel" class="hidden">
+    <div class="debug-header">
+      ⚙ DEBUG MODE
+      <span class="dim">— press ` to close</span>
+    </div>
+
+    <div id="debug-scroll">
+
+      <!-- Actions -->
+      <div class="debug-section">
+        <button class="debug-action-btn" onclick="debugLevelUp()">⬆ Level Up</button>
+        <button class="debug-action-btn" onclick="debugFullRestore()">✦ Full Restore</button>
+        <button class="debug-action-btn" onclick="debugAddGold()">$ +100 Gold</button>
+        <button class="debug-action-btn" onclick="debugClearFloor()">⏩ Clear Floor</button>
+        <button class="debug-action-btn" onclick="debugResetRest()">⟳ Reset Rest</button>
+      </div>
+
+      <!-- Boost Stat -->
+      <div class="debug-divider"></div>
+      <div class="debug-collapsible-header" onclick="toggleDebugSection('debug-stats-body')">
+        BOOST STAT <span class="debug-chevron" id="chevron-debug-stats-body">▾</span>
+      </div>
+      <div id="debug-stats-body" class="debug-collapsible-body">
+        <div class="debug-section" style="flex-direction:column;gap:4px;">
+          <div class="debug-stat-row">
+            <span class="debug-stat-label">Strength</span>
+            <button class="debug-action-btn" onclick="debugBoostStat('strength',1)">+1</button>
+            <button class="debug-action-btn" onclick="debugBoostStat('strength',10)">+10</button>
+            <button class="debug-action-btn" onclick="debugBoostStat('strength',100)">+100</button>
+          </div>
+          <div class="debug-stat-row">
+            <span class="debug-stat-label">Dexterity</span>
+            <button class="debug-action-btn" onclick="debugBoostStat('dexterity',1)">+1</button>
+            <button class="debug-action-btn" onclick="debugBoostStat('dexterity',10)">+10</button>
+            <button class="debug-action-btn" onclick="debugBoostStat('dexterity',100)">+100</button>
+          </div>
+          <div class="debug-stat-row">
+            <span class="debug-stat-label">Intelligence</span>
+            <button class="debug-action-btn" onclick="debugBoostStat('intelligence',1)">+1</button>
+            <button class="debug-action-btn" onclick="debugBoostStat('intelligence',10)">+10</button>
+            <button class="debug-action-btn" onclick="debugBoostStat('intelligence',100)">+100</button>
+          </div>
+          <div class="debug-stat-row">
+            <span class="debug-stat-label">Max HP</span>
+            <button class="debug-action-btn" onclick="debugBoostStat('maxHp',10)">+10</button>
+            <button class="debug-action-btn" onclick="debugBoostStat('maxHp',50)">+50</button>
+            <button class="debug-action-btn" onclick="debugBoostStat('maxHp',200)">+200</button>
+          </div>
+          <div class="debug-stat-row">
+            <span class="debug-stat-label">Max Stamina</span>
+            <button class="debug-action-btn" onclick="debugBoostStat('maxStamina',5)">+5</button>
+            <button class="debug-action-btn" onclick="debugBoostStat('maxStamina',20)">+20</button>
+            <button class="debug-action-btn" onclick="debugBoostStat('maxStamina',100)">+100</button>
+          </div>
+          <div class="debug-stat-row">
+            <span class="debug-stat-label">Max Mana</span>
+            <button class="debug-action-btn" onclick="debugBoostStat('maxMana',5)">+5</button>
+            <button class="debug-action-btn" onclick="debugBoostStat('maxMana',20)">+20</button>
+            <button class="debug-action-btn" onclick="debugBoostStat('maxMana',100)">+100</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Skip to Floor -->
+      <div class="debug-divider"></div>
+      <div class="debug-collapsible-header" onclick="toggleDebugSection('debug-floor-body')">
+        SKIP TO FLOOR <span class="debug-chevron" id="chevron-debug-floor-body">▾</span>
+      </div>
+      <div id="debug-floor-body" class="debug-collapsible-body">
+        <div class="debug-section">
+          <select id="debug-floor-input" class="debug-floor-select">
+            <option value="">Floor...</option>
+          </select>
+          <button class="debug-action-btn" onclick="debugSkipToFloor()">Go</button>
+        </div>
+      </div>
+
+      <!-- Give Item -->
+      <div class="debug-divider"></div>
+      <div class="debug-collapsible-header" onclick="toggleDebugSection('debug-items-body')">
+        GIVE ITEM <span class="debug-chevron" id="chevron-debug-items-body">▾</span>
+      </div>
+      <div id="debug-items-body" class="debug-collapsible-body">
+        <div id="debug-items"></div>
+      </div>
+
+      <!-- Give Potion -->
+      <div class="debug-divider"></div>
+      <div class="debug-collapsible-header" onclick="toggleDebugSection('debug-potions-body')">
+        GIVE POTION <span class="debug-chevron" id="chevron-debug-potions-body">▾</span>
+      </div>
+      <div id="debug-potions-body" class="debug-collapsible-body">
+        <div id="debug-potions"></div>
+      </div>
+
+      <!-- Force Event -->
+      <div class="debug-divider"></div>
+      <div class="debug-collapsible-header" onclick="toggleDebugSection('debug-events-body')">
+        FORCE EVENT <span class="debug-chevron" id="chevron-debug-events-body">▾</span>
+      </div>
+      <div id="debug-events-body" class="debug-collapsible-body">
+        <div class="debug-section" style="flex-direction:column;gap:4px;">
+          <button class="debug-action-btn" style="text-align:left" onclick="debugForceEvent('dead_adventurer')">⚰ Dead Adventurer</button>
+          <button class="debug-action-btn" style="text-align:left" onclick="debugForceEvent('healer')">✦ Sister Maren</button>
+          <button class="debug-action-btn" style="text-align:left" onclick="debugForceEvent('witch')">◆ The Pale Woman</button>
+          <button class="debug-action-btn" style="text-align:left" onclick="debugForceEvent('alchemist')">⚗ Cressida</button>
+          <button class="debug-action-btn" style="text-align:left" onclick="debugForceEvent('shrine')">✧ The Shrine</button>
+          <button class="debug-action-btn" style="text-align:left" onclick="debugForceEvent('gambler')">◈ The Gambler</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="js/audio.js"></script>
+  <script src="js/gameState.js"></script>
+  <script src="js/player.js"></script>
+  <script src="js/equipment.js"></script>
+  <script src="js/shop.js"></script>
+  <script src="js/enemies.js"></script>
+  <script src="js/combat.js"></script>
+  <script src="js/events.js"></script>
+  <script src="js/leaderboard.js"></script>
+  <script src="js/help.js"></script>
+  <script src="js/debug.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

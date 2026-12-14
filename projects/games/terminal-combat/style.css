@@ -1,0 +1,762 @@
+/* ─────────────────────────────────────────
+   TERMINAL COMBAT — style.css
+   Palette: near-black bg, phosphor green
+   accents, amber stamina, cyan mana
+───────────────────────────────────────── */
+
+@import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=VT323&display=swap');
+
+/* ── Reset & base ── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg-base:        #0a0a0a;
+  --bg-panel:       #0f0f0f;
+  --bg-raised:      #141414;
+  --bg-hover:       #1c1c1c;
+
+  --border:         #222222;
+  --border-bright:  #333333;
+
+  --text-primary:   #c8c8c8;
+  --text-dim:       #444444;
+  --text-dimmer:    #2a2a2a;
+
+  --green:          #4caf6e;
+  --green-dim:      #2a5c3d;
+  --amber:          #c4922a;
+  --amber-dim:      #5c3e0f;
+  --cyan:           #3aacb8;
+  --cyan-dim:       #1a4f58;
+  --red:            #c44c4c;
+  --red-dim:        #5c1f1f;
+  --white:          #e8e8e8;
+
+  --font-mono:      'Share Tech Mono', 'Courier New', monospace;
+  --font-display:   'VT323', monospace;
+
+  --radius:         3px;
+  --action-height:  44px;
+}
+
+/* ── Light theme ─────────────────────────────────────────── */
+body.light-theme {
+  --bg-base:        #f0ede8;
+  --bg-panel:       #e8e4de;
+  --bg-raised:      #dedad4;
+  --bg-hover:       #d0cbc4;
+
+  --border:         #b8b3ac;
+  --border-bright:  #a09a93;
+
+  --text-primary:   #2a2520;
+  --text-dim:       #7a736b;
+  --text-dimmer:    #a09a93;
+
+  --green:          #2e7d4f;
+  --green-dim:      #c8e6d4;
+  --amber:          #8a5a00;
+  --amber-dim:      #f0ddb0;
+  --cyan:           #1a6b78;
+  --cyan-dim:       #b8e0e6;
+  --red:            #a02020;
+  --red-dim:        #f0c8c8;
+  --white:          #1a1510;
+}
+
+html, body {
+  height: 100%;
+  background: var(--bg-base);
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: 14px;
+  line-height: 1.6;
+  overflow: hidden;
+}
+
+/* ── Layout ── */
+#game-container {
+  display: flex;
+  height: 100vh;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 16px;
+  gap: 12px;
+}
+
+/* ── Main panel (left) ── */
+#main-panel {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+/* ── Terminal output (scrolling log) ── */
+#terminal-output {
+  flex: 1;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  overflow-y: auto;
+  background: var(--bg-panel);
+  scroll-behavior: smooth;
+}
+
+/* Custom scrollbar */
+#terminal-output::-webkit-scrollbar { width: 4px; }
+#terminal-output::-webkit-scrollbar-track { background: transparent; }
+#terminal-output::-webkit-scrollbar-thumb { background: var(--border-bright); border-radius: 2px; }
+
+.output-line {
+  min-height: 1.6em;
+  font-size: 13px;
+  color: var(--text-primary);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.output-line.prompt {
+  color: var(--cyan);
+}
+
+/* ── Enemy block ── */
+#enemy-block {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 10px 14px;
+  background: var(--bg-raised);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.enemy-title {
+  color: var(--red);
+  font-family: var(--font-display);
+  font-size: 20px;
+  letter-spacing: 0.04em;
+  margin-bottom: 2px;
+}
+
+/* ── Action bar ── */
+#action-bar {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 10px 14px;
+  background: var(--bg-raised);
+}
+
+#action-label {
+  margin-bottom: 8px;
+  letter-spacing: 0.1em;
+  font-size: 11px;
+}
+
+#action-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.action-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: var(--action-height);
+  padding: 0 14px;
+  background: var(--bg-panel);
+  border: 1px solid var(--border-bright);
+  border-radius: var(--radius);
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  cursor: pointer;
+  transition: border-color 0.1s, color 0.1s, background 0.1s;
+  user-select: none;
+}
+
+.action-btn:hover,
+.action-btn:focus-visible {
+  border-color: var(--cyan);
+  color: var(--cyan);
+  background: var(--bg-hover);
+  outline: none;
+}
+
+.action-btn:active {
+  transform: scale(0.97);
+}
+
+.action-btn.selected {
+  border-color: var(--green);
+  color: var(--green);
+  background: var(--bg-hover);
+}
+
+.action-btn:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.action-btn.disabled-cost {
+  opacity: 0.4;
+  border-color: var(--border);
+  color: var(--text-dim);
+}
+
+/* Key tag inside action buttons */
+.key-tag {
+  display: inline-block;
+  padding: 1px 6px;
+  border: 1px solid currentColor;
+  border-radius: 2px;
+  font-size: 11px;
+  opacity: 0.7;
+  letter-spacing: 0.06em;
+}
+
+/* keyboard hint inside output text */
+.key-hint {
+  color: var(--amber);
+  opacity: 0.9;
+}
+
+/* ── Stat panel (right sidebar) ── */
+#stat-panel {
+  width: 160px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 12px 12px 10px;
+  background: var(--bg-panel);
+  font-size: 12px;
+  overflow-y: auto;
+}
+
+.stat-section-title {
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  color: var(--text-dim);
+  margin-bottom: 4px;
+  margin-top: 2px;
+}
+
+.stat-divider {
+  height: 1px;
+  background: var(--border);
+  margin: 6px 0;
+}
+
+.stat-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  line-height: 2;
+}
+
+.stat-label {
+  color: var(--text-dim);
+}
+
+.stat-val {
+  color: var(--text-primary);
+  font-size: 13px;
+}
+
+.equip-row .stat-val {
+  font-size: 11px;
+  max-width: 90px;
+  text-align: right;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+#status-effects {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-height: 20px;
+  font-size: 11px;
+}
+
+/* ── Colour utility classes ── */
+.green  { color: var(--green);   }
+.amber  { color: var(--amber);   }
+.cyan   { color: var(--cyan);    }
+.red    { color: var(--red);     }
+.white  { color: var(--white);   }
+.dim    { color: var(--text-dim); }
+.dimmer { color: var(--text-dimmer); }
+.small  { font-size: 11px; }
+
+/* ── Utility: hidden ── */
+.hidden {
+  display: none !important;
+}
+
+/* ── Scanline overlay (subtle CRT effect) ── */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 3px,
+    rgba(0,0,0,0.07) 3px,
+    rgba(0,0,0,0.07) 4px
+  );
+  pointer-events: none;
+  z-index: 999;
+}
+
+/* ── Blinking cursor animation ── */
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0; }
+}
+
+.cursor {
+  display: inline-block;
+  width: 8px;
+  height: 14px;
+  background: var(--text-primary);
+  vertical-align: text-bottom;
+  animation: blink 1s step-end infinite;
+  margin-left: 1px;
+}
+
+/* ── Text entry animations ── */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(2px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.output-line.new {
+  animation: fadeIn 0.15s ease-out forwards;
+}
+
+/* ── Responsive: small screens ── */
+@media (max-width: 600px) {
+  #game-container {
+    flex-direction: column;
+    padding: 8px;
+    height: auto;
+    min-height: 100vh;
+    overflow-y: auto;
+  }
+
+  html, body { overflow: auto; }
+
+  #stat-panel {
+    width: 100%;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 0 16px;
+  }
+
+  #stat-panel .stat-divider { display: none; }
+  #stat-panel .stat-section-title { width: 100%; }
+}
+
+
+/* ── Debug panel ─────────────────────────────────────────── */
+
+#debug-panel {
+  position:   fixed;
+  top:        0;
+  right:      0;
+  width:      260px;
+  height:     100vh;
+  background: #0d0d0d;
+  border-left: 1px solid #2a2a2a;
+  display:    flex;
+  flex-direction: column;
+  overflow:   hidden;
+  z-index:    1000;
+  font-family: var(--font-mono);
+  font-size:  12px;
+}
+
+.debug-header {
+  padding:     10px 14px;
+  color:       var(--amber);
+  border-bottom: 1px solid #2a2a2a;
+  letter-spacing: 0.06em;
+  flex-shrink: 0;
+}
+
+.debug-section {
+  display:    flex;
+  flex-wrap:  wrap;
+  gap:        6px;
+  padding:    10px 12px;
+  flex-shrink: 0;
+}
+
+.debug-action-btn {
+  background:  #1a1a1a;
+  border:      1px solid #333;
+  border-radius: var(--radius);
+  color:       var(--text-primary);
+  font-family: var(--font-mono);
+  font-size:   11px;
+  padding:     4px 8px;
+  cursor:      pointer;
+  transition:  border-color 0.1s, color 0.1s;
+}
+
+.debug-action-btn:hover {
+  border-color: var(--amber);
+  color:        var(--amber);
+}
+
+.debug-divider {
+  height:      1px;
+  background:  #1e1e1e;
+  flex-shrink: 0;
+}
+
+.debug-group-title {
+  font-size:   10px;
+  letter-spacing: 0.1em;
+  color:       var(--text-dim);
+  padding:     8px 12px 4px;
+}
+
+#debug-items {
+  overflow-y:  auto;
+  flex:        1;
+  padding:     0 12px 12px;
+  display:     flex;
+  flex-direction: column;
+  gap:         4px;
+}
+
+#debug-items::-webkit-scrollbar       { width: 3px; }
+#debug-items::-webkit-scrollbar-track { background: transparent; }
+#debug-items::-webkit-scrollbar-thumb { background: #2a2a2a; }
+
+.debug-item-btn {
+  background:  transparent;
+  border:      1px solid #222;
+  border-radius: var(--radius);
+  color:       var(--text-primary);
+  font-family: var(--font-mono);
+  font-size:   11px;
+  padding:     4px 8px;
+  text-align:  left;
+  cursor:      pointer;
+  transition:  border-color 0.1s;
+}
+
+.debug-item-btn:hover {
+  border-color: #444;
+  background:  #1a1a1a;
+}
+
+
+/* ── Help panel ──────────────────────────────────────────── */
+
+#help-panel {
+  position:   fixed;
+  top:        0;
+  left:       0;
+  width:      320px;
+  height:     100vh;
+  background: #0d0d0d;
+  border-right: 1px solid #2a2a2a;
+  display:    flex;
+  flex-direction: column;
+  overflow:   hidden;
+  z-index:    1000;
+  font-family: var(--font-mono);
+  font-size:  12px;
+}
+
+.help-header {
+  padding:       10px 14px;
+  color:         var(--cyan);
+  border-bottom: 1px solid #2a2a2a;
+  letter-spacing: 0.06em;
+  flex-shrink:   0;
+}
+
+#help-content {
+  overflow-y:  auto;
+  flex:        1;
+  padding:     8px 12px 16px;
+}
+
+#help-content::-webkit-scrollbar       { width: 3px; }
+#help-content::-webkit-scrollbar-track { background: transparent; }
+#help-content::-webkit-scrollbar-thumb { background: #2a2a2a; }
+
+.help-category {
+  font-size:      10px;
+  letter-spacing: 0.12em;
+  color:          var(--text-dim);
+  margin:         14px 0 6px;
+  padding-bottom: 4px;
+  border-bottom:  1px solid #1e1e1e;
+}
+
+.help-entry {
+  margin-bottom:  10px;
+}
+
+.help-entry-header {
+  display:     flex;
+  align-items: baseline;
+  gap:         7px;
+  margin-bottom: 2px;
+}
+
+.help-key {
+  display:       inline-block;
+  min-width:     18px;
+  padding:       1px 5px;
+  border:        1px solid #333;
+  border-radius: 2px;
+  font-size:     10px;
+  color:         var(--amber);
+  text-align:    center;
+  flex-shrink:   0;
+}
+
+.help-name {
+  color:       var(--text-primary);
+  font-size:   12px;
+}
+
+.help-cost {
+  color:       var(--text-dim);
+  font-size:   11px;
+  margin-left: auto;
+}
+
+.help-desc {
+  color:       var(--text-dim);
+  font-size:   11px;
+  line-height: 1.5;
+  padding-left: 4px;
+}
+
+.help-source {
+  color:       #2d2d2d;
+  font-size:   10px;
+  padding-left: 4px;
+  margin-top:  2px;
+}
+
+.help-source:hover {
+  color: var(--text-dim);
+}
+
+
+/* ── Debug code prompt ───────────────────────────────────── */
+
+#debug-prompt-overlay {
+  position:        fixed;
+  inset:           0;
+  background:      rgba(0, 0, 0, 0.6);
+  display:         flex;
+  align-items:     center;
+  justify-content: center;
+  z-index:         2000;
+}
+
+#debug-prompt-box {
+  background:    var(--bg-panel);
+  border:        1px solid #333;
+  border-radius: var(--radius);
+  padding:       18px 22px;
+  display:       flex;
+  flex-direction: column;
+  gap:           8px;
+  min-width:     220px;
+}
+
+.debug-prompt-label {
+  font-family:    var(--font-mono);
+  font-size:      11px;
+  letter-spacing: 0.08em;
+}
+
+#debug-prompt-input {
+  background:    var(--bg-base);
+  border:        1px solid #333;
+  border-radius: var(--radius);
+  color:         var(--text-primary);
+  font-family:   var(--font-mono);
+  font-size:     14px;
+  padding:       6px 10px;
+  outline:       none;
+  caret-color:   var(--cyan);
+}
+
+#debug-prompt-input:focus {
+  border-color: var(--cyan);
+}
+
+
+/* ── Debug stat boost rows ───────────────────────────────── */
+
+.debug-stat-row {
+  display:     flex;
+  align-items: center;
+  gap:         5px;
+  width:       100%;
+}
+
+.debug-stat-label {
+  font-family:  var(--font-mono);
+  font-size:    11px;
+  color:        var(--text-dim);
+  width:        80px;
+  flex-shrink:  0;
+}
+
+
+.debug-floor-select {
+  background:   var(--bg-base);
+  border:       1px solid #333;
+  border-radius: var(--radius);
+  color:        var(--text-primary);
+  font-family:  var(--font-mono);
+  font-size:    11px;
+  padding:      4px 6px;
+  flex:         1;
+  cursor:       pointer;
+}
+
+.debug-floor-select:focus {
+  border-color: var(--amber);
+  outline:      none;
+}
+
+.debug-floor-select option {
+  background: var(--bg-panel);
+  color:      var(--text-primary);
+}
+
+
+/* ── Debug collapsible sections ──────────────────────────── */
+
+#debug-scroll {
+  overflow-y:  auto;
+  flex:        1;
+}
+
+#debug-scroll::-webkit-scrollbar       { width: 3px; }
+#debug-scroll::-webkit-scrollbar-track { background: transparent; }
+#debug-scroll::-webkit-scrollbar-thumb { background: #2a2a2a; }
+
+.debug-collapsible-header {
+  display:        flex;
+  justify-content: space-between;
+  align-items:    center;
+  padding:        7px 12px;
+  font-size:      10px;
+  letter-spacing: 0.12em;
+  color:          var(--text-dim);
+  cursor:         pointer;
+  user-select:    none;
+}
+
+.debug-collapsible-header:hover {
+  color: var(--text-primary);
+}
+
+.debug-chevron {
+  font-size: 10px;
+  color:     var(--text-dim);
+}
+
+.debug-collapsible-body {
+  overflow: hidden;
+}
+
+.debug-collapsible-body.collapsed {
+  display: none;
+}
+
+
+/* ── Help panel scroll + collapsibles ───────────────────── */
+
+#help-scroll {
+  overflow-y:  auto;
+  flex:        1;
+}
+
+#help-scroll::-webkit-scrollbar       { width: 3px; }
+#help-scroll::-webkit-scrollbar-track { background: transparent; }
+#help-scroll::-webkit-scrollbar-thumb { background: #2a2a2a; }
+
+.help-collapsible-header {
+  display:         flex;
+  justify-content: space-between;
+  align-items:     center;
+  padding:         8px 12px;
+  font-size:       10px;
+  letter-spacing:  0.12em;
+  color:           var(--text-dim);
+  cursor:          pointer;
+  user-select:     none;
+}
+
+.help-collapsible-header:hover {
+  color: var(--text-primary);
+}
+
+
+/* ── Name prompt overlay (reuses debug-prompt-box styles) ─── */
+
+#name-prompt-overlay {
+  position:        fixed;
+  inset:           0;
+  background:      rgba(0, 0, 0, 0.6);
+  display:         flex;
+  align-items:     center;
+  justify-content: center;
+  z-index:         2000;
+}
+
+
+/* ── Help action reference collapsible categories ─────────── */
+
+.help-cat-header {
+  display:         flex;
+  justify-content: space-between;
+  align-items:     center;
+  padding:         6px 0 4px;
+  cursor:          pointer;
+  user-select:     none;
+  color:           var(--cyan);
+  font-size:       10px;
+  letter-spacing:  0.1em;
+  border-bottom:   1px solid var(--border);
+  margin-bottom:   4px;
+}
+
+.help-cat-header:hover {
+  color: var(--text-primary);
+}
+
+.help-cat-body {
+  margin-bottom: 8px;
+}
+
+.help-cat-body.collapsed {
+  display: none;
+}

@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="RebornAlex — games, tools, art and unfinished projects by Alex.">
+  <meta name="theme-color" content="#302c43">
+  <title>RebornAlex | Home</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&amp;family=VT323&amp;display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="shell">
+    <header class="site-header">
+      <a class="brand" href="#home" aria-label="RebornAlex home">reborn<span class="accent">alex</span><small>.com</small></a>
+      <nav aria-label="Main navigation">
+        <a href="#home">Home</a><a href="#games">Games</a><a href="#tools">Tools</a><a href="#gallery">Gallery</a><a href="#unfinished">Unfinished</a><a href="#about">About</a>
+      </nav>
+    </header>
+    <main id="main" tabindex="-1">
+      <section class="view" id="home" aria-labelledby="home-title">
+        <div class="hero panel">
+          <h1 id="home-title">Hi, I'm <span>Alex.</span></h1>
+          <p>Welcome to my website! Here's where I share my games, tools, artwork and other projects.</p>
+        </div>
+        <div id="explore" class="section-heading"><h2>Projects</h2></div>
+        <div class="area-grid">
+          <a class="area panel" href="#games"><h3>Games</h3><p>Games I've made.</p><span class="area-link">View games <b aria-hidden="true">→</b></span></a>
+          <a class="area panel" href="#tools"><h3>Tools</h3><p>D&amp;D tools and other utilities.</p><span class="area-link">View tools <b aria-hidden="true">→</b></span></a>
+          <a class="area panel" href="#gallery"><h3>Gallery</h3><p>Artwork and visual projects.</p><span class="area-link">View gallery <b aria-hidden="true">→</b></span></a>
+          <a class="area panel" href="#unfinished"><h3>Unfinished</h3><p>Prototypes, experiments and unfinished projects.</p><span class="area-link">View projects <b aria-hidden="true">→</b></span></a>
+        </div>
+      </section>
+      <section class="view subpage" id="games" aria-labelledby="games-title" hidden>
+        <a class="back" href="#home">← Back to home</a>
+        <div class="panel page-panel"><h1 id="games-title">Games</h1><p>Games I've made.</p><div class="project-grid"><a class="project-card project-card-text" href="#terminal-combat"><div class="project-copy"><h2>Terminal Combat</h2><p>A tactical, text-based roguelike RPG set in an endless dungeon.</p><span class="area-link">View game <b aria-hidden="true">→</b></span></div></a></div></div>
+      </section>
+      <section class="view subpage" id="terminal-combat" data-parent="games" aria-labelledby="terminal-combat-title" hidden>
+        <a class="back" href="#games">← Back to games</a>
+        <div class="panel page-panel">
+          <h1 id="terminal-combat-title">Terminal Combat</h1>
+          <p>A tactical, text-based roguelike RPG. Descend through an endless dungeon, fight enemies and build your character through equipment and choices.</p>
+          <p>Choose your starting weapon, manage your resources and see how far you can get. The game is unfinished, but has a playable dungeon loop.</p>
+          <a class="launch-button" href="projects/games/terminal-combat/play.html">Play game <span aria-hidden="true">→</span></a>
+          <h2 class="feature-heading">Features</h2>
+          <ul class="feature-list"><li>Turn-based combat and character progression</li><li>Equipment, loot, shops and encounters</li><li>Increasingly challenging dungeon floors</li><li>Local run history and leaderboard</li></ul>
+          <p class="project-note">Play with the on-screen buttons or keyboard shortcuts. Press ? in the game for the action reference. Run history and theme preferences are stored in your browser.</p>
+        </div>
+      </section>
+      <section class="view subpage" id="tools" aria-labelledby="tools-title" hidden>
+        <a class="back" href="#home">← Back to home</a>
+        <div class="panel page-panel"><h1 id="tools-title">Tools</h1><p>D&amp;D tools and other utilities.</p><div class="project-grid"><a class="project-card" href="#atumba"><img class="project-image" src="assets/atumba-title.webp" alt="" width="344" height="64"><div class="project-copy"><h2>Atumba</h2><p>A modular D&amp;D Dungeon Master toolkit.</p><span class="area-link">View tool <b aria-hidden="true">→</b></span></div></a></div></div>
+      </section>
+      <section class="view subpage" id="atumba" data-parent="tools" aria-labelledby="atumba-title" hidden>
+        <a class="back" href="#tools">← Back to tools</a>
+        <div class="panel page-panel">
+          <h1 id="atumba-title">Atumba</h1>
+          <p>A modular D&amp;D Dungeon Master toolkit for running sessions.</p>
+          <img class="project-image detail-image" src="assets/atumba-title.webp" alt="Atumba title artwork" width="344" height="64">
+          <p>Build your own dashboard by adding, removing and rearranging the tools you need.</p>
+          <a class="launch-button" href="projects/tools/atumba/index.html">Open Atumba <span aria-hidden="true">→</span></a>
+          <h2 class="feature-heading">Features</h2>
+          <ul class="feature-list"><li>Dice roller with custom dice and modifiers</li><li>Initiative tracker with HP and conditions</li><li>Notes with text export</li><li>Monster and spell browsers</li><li>Condition reference</li><li>Session timer</li></ul>
+          <p class="project-note">Layout, notes, initiative and dice history are stored in your browser. Reference browsers use Open5e and require an internet connection. Data saved on itch.io or another website address is not transferred automatically.</p>
+        </div>
+      </section>
+      <section class="view subpage" id="gallery" aria-labelledby="gallery-title" hidden>
+        <a class="back" href="#home">← Back to home</a>
+        <div class="panel page-panel"><h1 id="gallery-title">Gallery</h1><p>Artwork and visual projects.</p><p class="empty">No artwork has been added here yet.</p></div>
+      </section>
+      <section class="view subpage" id="unfinished" aria-labelledby="unfinished-title" hidden>
+        <a class="back" href="#home">← Back to home</a>
+        <div class="panel page-panel"><h1 id="unfinished-title">Unfinished</h1><p>Prototypes, experiments and unfinished projects.</p><div class="project-grid"><a class="project-card project-card-text" href="#re-source"><div class="project-copy"><h2>Re-Source</h2><p>An early resource management and civilisation-building prototype.</p><span class="area-link">View prototype <b aria-hidden="true">→</b></span></div></a></div></div>
+      </section>
+      <section class="view subpage" id="re-source" data-parent="unfinished" aria-labelledby="resource-title" hidden>
+        <a class="back" href="#unfinished">← Back to unfinished</a>
+        <div class="panel page-panel">
+          <h1 id="resource-title">Re-Source</h1>
+          <p>An early prototype of a resource management and civilisation-building game made in Godot.</p>
+          <p>This is a very early build, with only the foundations of the original idea in place.</p>
+          <a class="launch-button" href="projects/unfinished/re-source/play.html">Play prototype <span aria-hidden="true">→</span></a>
+          <p class="project-note">Early prototype. Best played on a desktop or laptop with a modern browser that supports WebGL 2. The game may take a moment to load.</p>
+        </div>
+      </section>
+      <section class="view subpage" id="about" aria-labelledby="about-title" hidden>
+        <a class="back" href="#home">← Back to home</a>
+        <div class="panel page-panel"><h1 id="about-title">About</h1><p>I'm Alex, a game developer and creator. I make games, artwork and tools, including utilities for D&amp;D.</p></div>
+      </section>
+    </main>
+    <footer><span>© RebornAlex</span><span>I'm always adding new stuff, check back soon!</span></footer>
+  </div>
+</body>
+</html>
